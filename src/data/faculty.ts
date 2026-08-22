@@ -1,3 +1,11 @@
+import kishoreImg from '../assets/Gallary/Kishore Kumar Roul -Physics Lecture.jpeg';
+import gitanjaliImg from '../assets/Gallary/Gitanjali Barik - Chemistry Lecture.jpeg';
+import rnSirImg from '../assets/Gallary/RN Sir- Biology Lecture.jpeg';
+import biologySir2Img from '../assets/Gallary/Biology Sir 2.jpeg';
+import prabhuImg from '../assets/Gallary/Prabhu Prasad Lenka -IT Lecture.jpeg';
+import ranaSirImg from '../assets/Gallary/Rana Sir -Advisor.jpeg';
+import santoshImg from '../assets/Gallary/Santosh Kumar Parida - Admin.jpeg';
+
 export interface Faculty {
   id: string;
   name: string;
@@ -11,56 +19,65 @@ export interface Faculty {
 export const facultyData: Faculty[] = [
   {
     id: "f1",
-    name: "Dr. Ananya Mishra",
-    title: "Senior Physics Faculty",
+    name: "Kishore Kumar Roul",
+    title: "Physics Lecturer & Mentor",
     experience: "12+ Years",
-    specialization: "Physics • JEE • Conceptual Learning",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600&h=800",
+    specialization: "Mechanics, Electrodynamics & JEE/NEET Advanced Physics",
+    image: kishoreImg,
     subject: "Physics"
   },
   {
     id: "f2",
-    name: "Prof. Satyajit Das",
-    title: "Senior Chemistry Faculty",
+    name: "Gitanjali Barik",
+    title: "Chemistry Lecturer",
     experience: "10+ Years",
-    specialization: "Chemistry • JEE • NEET",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=600&h=800",
+    specialization: "Organic, Inorganic & Physical Chemistry Concept Specialist",
+    image: gitanjaliImg,
     subject: "Chemistry"
   },
   {
     id: "f3",
-    name: "Dr. Rahul Pradhan",
-    title: "Mathematics Faculty",
+    name: "R. N. Sir",
+    title: "Senior Biology Lecturer",
     experience: "14+ Years",
-    specialization: "Mathematics • JEE • Olympiad",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=600&h=800",
-    subject: "Mathematics"
+    specialization: "Botany, Zoology & NEET Medical Exam Strategy",
+    image: rnSirImg,
+    subject: "Biology"
   },
   {
     id: "f4",
-    name: "Dr. Sneha Mohanty",
-    title: "Biology Faculty",
-    experience: "9+ Years",
-    specialization: "Biology • NEET • Human Physiology",
-    image: "https://images.unsplash.com/photo-1594824436951-7f126f51cb32?auto=format&fit=crop&q=80&w=600&h=800",
+    name: "Senior Biology Faculty",
+    title: "Biology Lecturer",
+    experience: "10+ Years",
+    specialization: "Human Physiology, Genetics & CHSE Biology Mastery",
+    image: biologySir2Img,
     subject: "Biology"
   },
   {
     id: "f5",
-    name: "Er. Arjun Patnaik",
-    title: "IT Faculty",
+    name: "Prabhu Prasad Lenka",
+    title: "IT & CS Lecturer",
     experience: "8+ Years",
-    specialization: "Computer Science • Programming • IT",
-    image: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=600&h=800",
+    specialization: "Information Technology, Programming & Computer Science",
+    image: prabhuImg,
     subject: "Information Technology"
   },
   {
     id: "f6",
-    name: "Ms. Priyanka Rout",
-    title: "Academic Coordinator",
-    experience: "7+ Years",
-    specialization: "Student Mentoring • Academic Planning",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=600&h=800",
+    name: "Rana Sir",
+    title: "Chief Academic Advisor",
+    experience: "15+ Years",
+    specialization: "Academic Strategy, Career Guidance & Curriculum Design",
+    image: ranaSirImg,
+    subject: "Academic Advisor"
+  },
+  {
+    id: "f7",
+    name: "Santosh Kumar Parida",
+    title: "Administrative Head",
+    experience: "10+ Years",
+    specialization: "Student Welfare, Operations & Academic Coordination",
+    image: santoshImg,
     subject: "Administration"
   }
 ];

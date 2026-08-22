@@ -39,47 +39,50 @@ export const Testimonials = () => {
   const prev = () => setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section className="py-24 bg-primary-900/20 relative overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">What Our Community Says</h2>
-            <p className="text-primary-200">Real feedback from our students and parents.</p>
+    <section className="py-16 sm:py-20 md:py-24 bg-primary-900/20 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-10 sm:mb-14">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">
+              <span className="text-gradient">What Our Community Says</span>
+            </h2>
+            <p className="text-sm sm:text-base text-primary-200">Real feedback from our students and parents.</p>
           </div>
 
-          <div className="relative glass-card p-8 md:p-12 rounded-3xl">
-            <Quote className="absolute top-8 left-8 w-16 h-16 text-white/5" />
+          <div className="relative glass-card p-6 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl border border-white/15 shadow-2xl">
+            <Quote className="absolute top-6 left-6 w-10 sm:w-16 h-10 sm:h-16 text-white/5 pointer-events-none" />
             
-            <div className="overflow-hidden relative min-h-[250px] md:min-h-[200px]">
+            <div className="overflow-hidden relative min-h-[220px] sm:min-h-[190px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentIndex}
-                  initial={{ opacity: 0, x: 50 }}
+                  initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
+                  exit={{ opacity: 0, x: -30 }}
                   transition={{ duration: 0.3 }}
                   className="flex flex-col items-center text-center relative z-10"
                 >
-                  <div className="flex gap-1 mb-6">
+                  <div className="flex gap-1 mb-5">
                     {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-accent-500 fill-accent-500" />
+                      <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-accent-500 fill-accent-500" />
                     ))}
                   </div>
                   
-                  <p className="text-lg md:text-2xl text-white font-medium leading-relaxed mb-8 italic">
+                  <p className="text-base sm:text-xl md:text-2xl text-white font-medium leading-relaxed mb-6 sm:mb-8 italic">
                     "{testimonials[currentIndex].content}"
                   </p>
                   
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3 sm:gap-4">
                     <img 
                       src={testimonials[currentIndex].image} 
                       alt={testimonials[currentIndex].name}
-                      className="w-14 h-14 rounded-full object-cover border-2 border-cyan-500"
+                      className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-cyan-400 shrink-0"
+                      loading="lazy"
                     />
                     <div className="text-left">
-                      <h4 className="text-white font-bold">{testimonials[currentIndex].name}</h4>
+                      <h4 className="text-white font-bold text-sm sm:text-base">{testimonials[currentIndex].name}</h4>
                       <p className="text-xs text-primary-300">
-                        {testimonials[currentIndex].role} • <span className="text-cyan-400">{testimonials[currentIndex].type}</span>
+                        {testimonials[currentIndex].role} • <span className="text-cyan-400 font-semibold">{testimonials[currentIndex].type}</span>
                       </p>
                     </div>
                   </div>
@@ -88,16 +91,18 @@ export const Testimonials = () => {
             </div>
 
             {/* Controls */}
-            <div className="flex justify-center gap-4 mt-8">
+            <div className="flex justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
               <button 
                 onClick={prev}
-                className="w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+                aria-label="Previous testimonial"
+                className="w-9 sm:w-10 h-9 sm:h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer border border-white/10"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button 
                 onClick={next}
-                className="w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+                aria-label="Next testimonial"
+                className="w-9 sm:w-10 h-9 sm:h-10 rounded-full glass flex items-center justify-center text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer border border-white/10"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

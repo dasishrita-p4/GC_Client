@@ -16,18 +16,15 @@ export const Methodology = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="py-24 bg-primary-900/20 relative">
-      <div className="container mx-auto px-4 md:px-6">
+    <section className="py-16 sm:py-20 md:py-24 bg-primary-900/20 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionTitle title={t('methodology', 'heading') as string} />
         
-        <div className="relative mt-16 max-w-5xl mx-auto">
-          {/* Connecting Line (Desktop) */}
-          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent -translate-y-1/2" />
+        {/* Desktop View (Horizontal Connected Step Chain) */}
+        <div className="hidden lg:block relative mt-16 max-w-5xl mx-auto">
+          <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent -translate-y-1/2" />
           
-          {/* Connecting Line (Mobile) */}
-          <div className="md:hidden absolute top-0 bottom-0 left-8 w-0.5 bg-gradient-to-b from-transparent via-cyan-500/50 to-transparent" />
-
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-8 md:gap-4 relative z-10 pl-16 md:pl-0">
+          <div className="grid grid-cols-6 gap-4 relative z-10">
             {steps.map((step, index) => (
               <motion.div
                 key={index}
@@ -35,19 +32,42 @@ export const Methodology = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                className={`relative flex flex-col items-start md:items-center text-left md:text-center ${index % 2 === 0 ? 'md:-mt-12' : 'md:mt-12'}`}
+                className={`relative flex flex-col items-center text-center ${
+                  index % 2 === 0 ? '-mt-10' : 'mt-10'
+                }`}
               >
-                {/* Node */}
-                <div className="absolute left-[-3.5rem] md:static w-14 h-14 rounded-full glass flex items-center justify-center text-cyan-400 font-bold text-lg mb-4 border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+                <div className="w-13 h-13 rounded-full glass flex items-center justify-center text-cyan-400 font-bold text-base mb-3 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.25)] bg-primary-950/80">
                   {step.num}
                 </div>
-                
-                <h4 className="text-white font-bold mb-1">{step.title}</h4>
-                <p className="text-xs text-primary-300">{step.desc}</p>
+                <h4 className="text-white font-bold text-sm mb-1">{step.title}</h4>
+                <p className="text-xs text-primary-300 leading-snug">{step.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
+
+        {/* Mobile & Tablet View (Responsive Clean Grid / Flow) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 lg:hidden mt-8">
+          {steps.map((step, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.08, duration: 0.4 }}
+              className="glass-card p-4 sm:p-5 rounded-2xl flex items-center gap-4 border border-white/10"
+            >
+              <div className="w-11 h-11 rounded-xl glass flex items-center justify-center text-cyan-400 font-extrabold text-base border border-cyan-500/30 bg-primary-950/70 shrink-0 shadow-md">
+                {step.num}
+              </div>
+              <div>
+                <h4 className="text-white font-bold text-base mb-0.5">{step.title}</h4>
+                <p className="text-xs text-primary-300">{step.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
       </div>
     </section>
   );

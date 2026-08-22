@@ -5,6 +5,8 @@ export const translations = {
       about: "About",
       courses: "Courses",
       faculty: "Faculty",
+      lectures: "Lectures",
+      gallery: "Gallery",
       facilities: "Facilities",
       results: "Results",
       testimonials: "Testimonials",
@@ -46,6 +48,14 @@ export const translations = {
     faculty: {
       heading: "Meet Our Expert Faculty"
     },
+    lectures: {
+      heading: "Video Lectures & Demos",
+      subtitle: "Watch recorded lecture snippets, problem-solving techniques, and concept explanations by our expert faculty."
+    },
+    gallery: {
+      heading: "Campus Photo Gallery",
+      subtitle: "Explore moments from our modern classrooms, interactive learning sessions, and campus life."
+    },
     methodology: {
       heading: "Our Learning Methodology"
     },
@@ -80,6 +90,8 @@ export const translations = {
       about: "ଆମ ବିଷୟରେ",
       courses: "ପାଠ୍ୟକ୍ରମ",
       faculty: "ଶିକ୍ଷକମଣ୍ଡଳୀ",
+      lectures: "ଭିଡିଓ କ୍ଲାସ୍",
+      gallery: "ଫଟୋ ଗ୍ୟାଲେରୀ",
       facilities: "ସୁବିଧାଗୁଡ଼ିକ",
       results: "ଫଳାଫଳ",
       testimonials: "ପ୍ରମାଣପତ୍ର",
@@ -120,6 +132,14 @@ export const translations = {
     },
     faculty: {
       heading: "ଆମର ବିଶେଷଜ୍ଞ ଶିକ୍ଷକମଣ୍ଡଳୀଙ୍କୁ ଭେଟନ୍ତୁ"
+    },
+    lectures: {
+      heading: "ଭିଡିଓ ଲେକ୍ଚର ଓ ଡେମୋ କ୍ଲାସ୍",
+      subtitle: "ଆମର ଅଭିଜ୍ଞ ଶିକ୍ଷକମାନଙ୍କ ଦ୍ୱାରା ରେକର୍ଡ ହୋଇଥିବା ବିଷୟବସ୍ତୁ ବୁଝାମଣା ଓ ପ୍ରଶ୍ନ ସମାଧାନ ଭିଡିଓ ଦେଖନ୍ତୁ।"
+    },
+    gallery: {
+      heading: "କ୍ୟାମ୍ପସ ଫଟୋ ଗ୍ୟାଲେରୀ",
+      subtitle: "ଆମର ଆଧୁନିକ ଶ୍ରେଣୀଗୃହ, ଅଧ୍ୟୟନ ପରିବେଶ ଓ କ୍ୟାମ୍ପସ ଜୀବନର ଝଲକ ଦେଖନ୍ତୁ।"
     },
     methodology: {
       heading: "ଆମର ଶିକ୍ଷାଦାନ ପଦ୍ଧତି"
