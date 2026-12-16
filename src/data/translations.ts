@@ -19,7 +19,7 @@ export const translations = {
       subheading: "At Ganita Chatasali, we provide high-quality coaching for Classes 9th, 10th, 12th Science, and Graduate students, with a strong focus on concept clarity, problem-solving skills, and exam success.",
       exploreBtn: "Explore Courses",
       enrollBtn: "Enroll Now",
-      callUs: "Call +91 79843 0977",
+      callUs: "Call +91 79784 30977",
     },
     about: {
       heading: "About Ganita Chatasali",
@@ -33,7 +33,8 @@ export const translations = {
         "Conceptual understanding",
         "Problem-solving skills",
         "Competitive examination guidance",
-        "Individual student attention"
+        "Individual student attention",
+        "English and Odia medium classes"
       ]
     },
     whyChooseUs: {
@@ -64,7 +65,7 @@ export const translations = {
       subtitle: "Regular tests help students identify weak areas and improve consistently."
     },
     facilities: {
-      heading: "State-of-the-art Facilities"
+      heading: "Inside Our Classrooms"
     },
     results: {
       heading: "Results That Inspire Confidence"
@@ -79,7 +80,7 @@ export const translations = {
       courses: "Courses",
       contact: "Contact",
       address: "Madhuban, Trisulia, Barang, Cuttack, Odisha",
-      phone: "+91 79843 0977",
+      phone: "+91 79784 30977",
       email: "info@ganitachatasali.com",
       rights: "© 2026 Ganita Chatasali. All Rights Reserved."
     }
@@ -104,7 +105,7 @@ export const translations = {
       subheading: "ଗଣିତ ଚଟଶାଳୀରେ, ଆମେ ନବମ, ଦଶମ, ଯୁକ୍ତ ଦୁଇ ବିଜ୍ଞାନ ଏବଂ ସ୍ନାତକ ଛାତ୍ରଛାତ୍ରୀମାନଙ୍କ ପାଇଁ ଉଚ୍ଚମାନର କୋଚିଂ ପ୍ରଦାନ କରୁ। ବିଷୟବସ୍ତୁ ସ୍ପଷ୍ଟତା, ସମସ୍ୟା ସମାଧାନ କୌଶଳ ଏବଂ ପରୀକ୍ଷା ସାଫଲ୍ୟ ଉପରେ ଆମର ଦୃଢ଼ ଧ୍ୟାନ ରହିଥାଏ।",
       exploreBtn: "ପାଠ୍ୟକ୍ରମ ଦେଖନ୍ତୁ",
       enrollBtn: "ନାମ ଲେଖାନ୍ତୁ",
-      callUs: "ଫୋନ୍ କରନ୍ତୁ +୯୧ ୭୯୮୪୩ ୦୯୭୭",
+      callUs: "ଫୋନ୍ କରନ୍ତୁ +୯୧ ୭୯୭୮୪ ୩୦୯୭୭",
     },
     about: {
       heading: "ଗଣିତ ଚଟଶାଳୀ ବିଷୟରେ",
@@ -118,7 +119,8 @@ export const translations = {
         "ବିଷୟଗତ ବୁଝାମଣା",
         "ସମସ୍ୟା ସମାଧାନ କୌଶଳ",
         "ପ୍ରତିଯୋଗିତାମୂଳକ ପରୀକ୍ଷା ପାଇଁ ମାର୍ଗଦର୍ଶନ",
-        "ପ୍ରତ୍ୟେକ ଛାତ୍ର/ଛାତ୍ରୀଙ୍କ ଉପରେ ବ୍ୟକ୍ତିଗତ ଧ୍ୟାନ"
+        "ପ୍ରତ୍ୟେକ ଛାତ୍ର/ଛାତ୍ରୀଙ୍କ ଉପରେ ବ୍ୟକ୍ତିଗତ ଧ୍ୟାନ",
+        "ଇଂରାଜୀ ଓ ଓଡ଼ିଆ ମାଧ୍ୟମ କ୍ଲାସ୍"
       ]
     },
     whyChooseUs: {
@@ -149,7 +151,7 @@ export const translations = {
       subtitle: "ନିୟମିତ ପରୀକ୍ଷା ଛାତ୍ରଛାତ୍ରୀମାନଙ୍କୁ ସେମାନଙ୍କର ଦୁର୍ବଳତା ଚିହ୍ନଟ କରିବାରେ ଏବଂ କ୍ରମାଗତ ଭାବରେ ଉନ୍ନତି କରିବାରେ ସାହାଯ୍ୟ କରେ।"
     },
     facilities: {
-      heading: "ଅତ୍ୟାଧୁନିକ ସୁବିଧାଗୁଡ଼ିକ"
+      heading: "ଆମ ଶ୍ରେଣୀଗୃହ ଭିତରେ"
     },
     results: {
       heading: "ଆତ୍ମବିଶ୍ୱାସ ବଢ଼ାଉଥିବା ଫଳାଫଳ"
@@ -164,7 +166,7 @@ export const translations = {
       courses: "ପାଠ୍ୟକ୍ରମ",
       contact: "ଯୋଗାଯୋଗ",
       address: "ମଧୁବନ, ତ୍ରିଶୁଳିଆ, ବାରଙ୍ଗ, କଟକ, ଓଡ଼ିଶା",
-      phone: "+୯୧ ୭୯୮୪୩ ୦୯୭୭",
+      phone: "+୯୧ ୭୯୭୮୪ ୩୦୯୭୭",
       email: "info@ganitachatasali.com",
       rights: "© ୨୦୨୬ ଗଣିତ ଚଟଶାଳୀ। ସର୍ବସ୍ୱତ୍ୱ ସଂରକ୍ଷିତ।"
     }

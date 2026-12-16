@@ -24,6 +24,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     localStorage.setItem('gc_language', lang);
   };
 
+  useEffect(() => {
+    document.documentElement.lang = language === 'od' ? 'or' : 'en';
+    document.documentElement.classList.toggle('font-odia', language === 'od');
+  }, [language]);
+
   const t = (section: keyof typeof translations.en, key: string) => {
     // @ts-ignore - dynamic key access
     return translations[language][section][key] || translations['en'][section][key] || key;

@@ -1,73 +1,34 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SectionTitle } from '../components/SectionTitle';
+import { tx } from '../lib/text';
 
 const steps = [
-  { num: "01", title: "Concept", desc: "Building strong foundation" },
-  { num: "02", title: "Explanation", desc: "Detailed subject clarity" },
-  { num: "03", title: "Practice", desc: "Extensive problem solving" },
-  { num: "04", title: "Assessment", desc: "Weekly mock tests" },
-  { num: "05", title: "Analysis", desc: "Performance tracking" },
-  { num: "06", title: "Improvement", desc: "Targeted mentoring" },
+  { title: { en: 'Concept', od: 'ଧାରଣା' }, desc: { en: 'The idea behind the chapter', od: 'ଅଧ୍ୟାୟ ପଛର ଧାରଣା' } },
+  { title: { en: 'Explanation', od: 'ବୁଝାମଣା' }, desc: { en: 'Board work and examples', od: 'ବୋର୍ଡ କାମ ଓ ଉଦାହରଣ' } },
+  { title: { en: 'Practice', od: 'ଅଭ୍ୟାସ' }, desc: { en: 'Problems from the syllabus', od: 'ପାଠ୍ୟକ୍ରମର ପ୍ରଶ୍ନ' } },
+  { title: { en: 'Assessment', od: 'ମୂଲ୍ୟାଙ୍କନ' }, desc: { en: 'A written test in the week', od: 'ସପ୍ତାହରେ ଲିଖିତ ପରୀକ୍ଷା' } },
+  { title: { en: 'Analysis', od: 'ବିଶ୍ଳେଷଣ' }, desc: { en: 'Which questions were missed', od: 'କେଉଁ ପ୍ରଶ୍ନ ଛାଡ଼ିଲେ' } },
+  { title: { en: 'Improvement', od: 'ଉନ୍ନତି' }, desc: { en: 'A second pass on weak topics', od: 'ଦୁର୍ବଳ ଅଂଶରେ ଆଉ ଥରେ' } },
 ];
 
 export const Methodology = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-primary-900/20 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="section">
+      <div className="shell">
         <SectionTitle title={t('methodology', 'heading') as string} />
-        
-        {/* Desktop View (Horizontal Connected Step Chain) */}
-        <div className="hidden lg:block relative mt-16 max-w-5xl mx-auto">
-          <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent -translate-y-1/2" />
-          
-          <div className="grid grid-cols-6 gap-4 relative z-10">
-            {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className={`relative flex flex-col items-center text-center ${
-                  index % 2 === 0 ? '-mt-10' : 'mt-10'
-                }`}
-              >
-                <div className="w-13 h-13 rounded-full glass flex items-center justify-center text-cyan-400 font-bold text-base mb-3 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.25)] bg-primary-950/80">
-                  {step.num}
-                </div>
-                <h4 className="text-white font-bold text-sm mb-1">{step.title}</h4>
-                <p className="text-xs text-primary-300 leading-snug">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile & Tablet View (Responsive Clean Grid / Flow) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 lg:hidden mt-8">
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08, duration: 0.4 }}
-              className="glass-card p-4 sm:p-5 rounded-2xl flex items-center gap-4 border border-white/10"
-            >
-              <div className="w-11 h-11 rounded-xl glass flex items-center justify-center text-cyan-400 font-extrabold text-base border border-cyan-500/30 bg-primary-950/70 shrink-0 shadow-md">
-                {step.num}
-              </div>
+            <li key={step.title.en} className="card p-5 flex gap-4">
+              <span className="text-gold-700 font-extrabold text-lg">{String(index + 1).padStart(2, '0')}</span>
               <div>
-                <h4 className="text-white font-bold text-base mb-0.5">{step.title}</h4>
-                <p className="text-xs text-primary-300">{step.desc}</p>
+                <h3 className="font-bold text-navy-900">{tx(language, step.title)}</h3>
+                <p className="text-sm text-navy-600 mt-1">{tx(language, step.desc)}</p>
               </div>
-            </motion.div>
+            </li>
           ))}
-        </div>
-
+        </ol>
       </div>
     </section>
   );

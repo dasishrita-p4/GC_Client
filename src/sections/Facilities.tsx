@@ -1,64 +1,31 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SectionTitle } from '../components/SectionTitle';
-
-const facilities = [
-  {
-    title: "Smart Classrooms",
-    description: "Technology-enabled learning environment with interactive smart boards & visual aids.",
-    image: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Digital Learning",
-    description: "Modern digital study modules, video lectures, and 3D visual study material.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Science Lab",
-    description: "Practical experiments and hands-on conceptual understanding of physics & chemistry.",
-    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800"
-  },
-  {
-    title: "Library & Self-Study Space",
-    description: "Extensive curated reference materials, peaceful study atmosphere, and doubt counters.",
-    image: "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&q=80&w=800"
-  }
-];
+import { galleryData } from '../data/gallery';
+import { tx } from '../lib/text';
 
 export const Facilities = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-primary-900/30 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionTitle title={t('facilities', 'heading') as string} />
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-          {facilities.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="relative h-64 sm:h-72 md:h-80 rounded-2xl overflow-hidden group border border-white/10 shadow-lg"
-            >
-              <img 
-                src={item.image} 
-                alt={item.title} 
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/60 to-transparent" />
-              
-              <div className="absolute inset-0 p-5 sm:p-6 md:p-8 flex flex-col justify-end">
-                <h3 className="text-xl sm:text-2xl font-bold text-white mb-1.5">{item.title}</h3>
-                <p className="text-primary-200 text-xs sm:text-sm md:text-base max-w-md transition-all duration-300 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:translate-y-2 sm:group-hover:translate-y-0 leading-relaxed">
-                  {item.description}
-                </p>
+    <section id="facilities" className="section">
+      <div className="shell">
+        <SectionTitle
+          title={t('facilities', 'heading') as string}
+          subtitle={tx(language, {
+            en: 'Photographs from the centre, not stock images.',
+            od: 'କେନ୍ଦ୍ରର ଫଟୋ, ବାହାର ଫଟୋ ନୁହେଁ।',
+          })}
+        />
+        <div className="grid sm:grid-cols-2 gap-4">
+          {galleryData.map((item) => (
+            <article key={item.id} className="relative min-h-64 rounded-2xl overflow-hidden">
+              <img src={item.image} alt={tx(language, item.title)} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <h3 className="text-xl font-bold text-white">{tx(language, item.title)}</h3>
+                <p className="mt-1 text-sm text-white/85">{tx(language, item.description)}</p>
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>

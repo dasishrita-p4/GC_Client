@@ -1,5 +1,3 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '../lib/utils';
 
 interface SectionTitleProps {
@@ -7,30 +5,21 @@ interface SectionTitleProps {
   subtitle?: string;
   align?: 'left' | 'center';
   className?: string;
+  tone?: 'light' | 'dark';
 }
 
-export const SectionTitle: React.FC<SectionTitleProps> = ({ title, subtitle, align = 'center', className }) => {
+export const SectionTitle = ({ title, subtitle, align = 'center', className, tone = 'light' }: SectionTitleProps) => {
+  const light = tone === 'light';
   return (
-    <div className={cn('mb-8 sm:mb-12 md:mb-16', align === 'center' ? 'text-center' : 'text-left', className)}>
-      <motion.h2 
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-2.5 sm:mb-3.5"
-      >
-        <span className="text-gradient">{title}</span>
-      </motion.h2>
+    <div className={cn('mb-8 sm:mb-10', align === 'center' ? 'text-center' : 'text-left', className)}>
+      <h2 className={cn('text-3xl sm:text-4xl font-extrabold tracking-tight', light ? 'text-navy-900' : 'text-white')}>
+        {title}
+      </h2>
+      <div className={cn('mt-3 h-1 w-12 rounded-full bg-gold-500', align === 'center' ? 'mx-auto' : '')} />
       {subtitle && (
-        <motion.p 
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-sm sm:text-base md:text-lg text-primary-200/80 max-w-2xl mx-auto leading-relaxed"
-        >
+        <p className={cn('mt-4 text-base sm:text-lg leading-relaxed max-w-2xl', align === 'center' ? 'mx-auto' : '', light ? 'text-navy-600' : 'text-navy-100')}>
           {subtitle}
-        </motion.p>
+        </p>
       )}
     </div>
   );

@@ -1,88 +1,77 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { Lightbulb, Users, ClipboardCheck, UserRound, Trophy, MonitorPlay } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SectionTitle } from '../components/SectionTitle';
-import { Lightbulb, Users, Target, UserCheck, Trophy, Laptop } from 'lucide-react';
+import { tx } from '../lib/text';
 
 const reasons = [
   {
     icon: Lightbulb,
-    title: "Concept First",
-    description: "Strong focus on understanding concepts deeply rather than rote memorization.",
-    color: "text-yellow-400",
-    bg: "bg-yellow-400/10"
+    title: { en: 'Concept first', od: 'ପ୍ରଥମେ ଧାରଣା' },
+    description: {
+      en: 'Lessons stay on why a result is true, before students memorise the steps.',
+      od: 'ଷ୍ଟେପ୍ ମନେ ରଖିବା ଆଗରୁ ଛାତ୍ରଛାତ୍ରୀ ଜାଣନ୍ତି ଉତ୍ତରଟି କାହିଁକି ଠିକ୍।',
+    },
   },
   {
     icon: Users,
-    title: "Expert Faculty",
-    description: "Experienced teachers dedicated to student academic progress and clarity.",
-    color: "text-cyan-400",
-    bg: "bg-cyan-400/10"
+    title: { en: 'Subject teachers', od: 'ବିଷୟ ଶିକ୍ଷକ' },
+    description: {
+      en: 'Physics, chemistry, biology, mathematics, and IT are taught by subject faculty.',
+      od: 'ପଦାର୍ଥ ବିଜ୍ଞାନ, ରସାୟନ, ଜୀବବିଜ୍ଞାନ, ଗଣିତ ଓ IT ବିଷୟ ଶିକ୍ଷକ ପଢ଼ାନ୍ତି।',
+    },
   },
   {
-    icon: Target,
-    title: "Regular Assessments",
-    description: "Weekly mock tests and performance tracking with detailed analytics.",
-    color: "text-purple-400",
-    bg: "bg-purple-400/10"
+    icon: ClipboardCheck,
+    title: { en: 'Regular tests', od: 'ନିୟମିତ ପରୀକ୍ଷା' },
+    description: {
+      en: 'Weekly tests show which chapter still needs work, while there is time to fix it.',
+      od: 'ସାପ୍ତାହିକ ପରୀକ୍ଷା ଦେଖାଏ କେଉଁ ଅଧ୍ୟାୟରେ ଆହୁରି କାମ ଦରକାର, ସମୟ ଥିବାବେଳେ।',
+    },
   },
   {
-    icon: UserCheck,
-    title: "Personal Guidance",
-    description: "Individual attention, 1-on-1 doubt clearing, and academic mentoring.",
-    color: "text-green-400",
-    bg: "bg-green-400/10"
+    icon: UserRound,
+    title: { en: 'Doubt time', od: 'ସନ୍ଦେହ ସମୟ' },
+    description: {
+      en: 'Students can sit with a teacher for the question that did not clear in class.',
+      od: 'କ୍ଲାସ୍ ରେ ନ ବୁଝାଯାଇଥିବା ପ୍ରଶ୍ନ ପାଇଁ ଛାତ୍ରଛାତ୍ରୀ ଶିକ୍ଷକଙ୍କ ପାଖରେ ବସିପାରିବେ।',
+    },
   },
   {
     icon: Trophy,
-    title: "Competitive Preparation",
-    description: "Focused preparation strategy for JEE, NEET, and CHSE Odisha Board exams.",
-    color: "text-orange-400",
-    bg: "bg-orange-400/10"
+    title: { en: 'Board and entrance', od: 'ବୋର୍ଡ ଓ ପ୍ରବେଶିକା' },
+    description: {
+      en: 'The same week can serve CHSE Odisha and the JEE or NEET paper.',
+      od: 'ଗୋଟିଏ ସପ୍ତାହ CHSE ଓଡ଼ିଶା ସହ JEE କିମ୍ବା NEET କାଗଜ ପାଇଁ କାମ କରେ।',
+    },
   },
   {
-    icon: Laptop,
-    title: "Future Ready Learning",
-    description: "Modern visual teaching methods supported by technology and digital study modules.",
-    color: "text-blue-400",
-    bg: "bg-blue-400/10"
-  }
+    icon: MonitorPlay,
+    title: { en: 'Classroom and video', od: 'କ୍ଲାସ୍ ଓ ଭିଡିଓ' },
+    description: {
+      en: 'Board work in class, with recorded clips on the Ganita Chatasali YouTube channel.',
+      od: 'କ୍ଲାସ୍ ରେ ବୋର୍ଡ କାମ, ଏବଂ ଗଣିତ ଚଟଶାଳୀ YouTube ଚ୍ୟାନେଲରେ ରେକର୍ଡ କ୍ଲିପ୍।',
+    },
+  },
 ];
 
 export const WhyChooseUs = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 bg-primary-900/30 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="section bg-white border-y border-slate-200">
+      <div className="shell">
         <SectionTitle title={t('whyChooseUs', 'heading') as string} />
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {reasons.map((reason, index) => {
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {reasons.map((reason) => {
             const Icon = reason.icon;
             return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                whileHover={{ y: -4 }}
-                className="glass-card p-6 sm:p-8 group relative overflow-hidden flex flex-col justify-between border border-white/10"
-              >
-                <div className={`absolute top-0 right-0 w-32 h-32 blur-3xl opacity-20 transition-opacity group-hover:opacity-40 rounded-full ${reason.bg}`} />
-                <div>
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 sm:mb-6 ${reason.bg} ${reason.color} border border-white/5 shadow-md`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2.5 group-hover:text-cyan-300 transition-colors">
-                    {reason.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-primary-200 leading-relaxed">
-                    {reason.description}
-                  </p>
+              <article key={reason.title.en} className="rounded-2xl border border-slate-200 p-6">
+                <div className="w-11 h-11 rounded-xl bg-gold-400/20 text-navy-900 flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5" />
                 </div>
-              </motion.div>
+                <h3 className="text-lg font-bold text-navy-900">{tx(language, reason.title)}</h3>
+                <p className="mt-2 text-sm sm:text-base text-navy-600 leading-relaxed">{tx(language, reason.description)}</p>
+              </article>
             );
           })}
         </div>
