@@ -9,5 +9,5 @@ export default defineConfig({
     tailwindcss(),
     prerenderSeo(),
   ],
-  base: '/gc-client/',
+  base: '/',
 })
