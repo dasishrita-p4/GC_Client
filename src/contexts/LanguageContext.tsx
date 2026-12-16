@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { translations, type Language } from '../data/translations';
 
 interface LanguageContextType {
@@ -9,33 +9,45 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>('en');
+// Read before the first render, so Odia readers do not see a flash of English.
+function savedLanguage(): Language {
+  try {
+    return localStorage.getItem('gc_language') === 'od' ? 'od' : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
-  useEffect(() => {
-    const savedLang = localStorage.getItem('gc_language') as Language;
-    if (savedLang && (savedLang === 'en' || savedLang === 'od')) {
-      setLanguageState(savedLang);
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [language, setLanguageState] = useState<Language>(savedLanguage);
+
+  const setLanguage = useCallback((lang: Language) => {
+    setLanguageState(lang);
+    try {
+      localStorage.setItem('gc_language', lang);
+    } catch {
+      // Storage can be blocked. The choice still applies until the page is closed.
     }
   }, []);
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem('gc_language', lang);
-  };
 
   useEffect(() => {
     document.documentElement.lang = language === 'od' ? 'or' : 'en';
     document.documentElement.classList.toggle('font-odia', language === 'od');
   }, [language]);
 
-  const t = (section: keyof typeof translations.en, key: string) => {
-    // @ts-ignore - dynamic key access
-    return translations[language][section][key] || translations['en'][section][key] || key;
-  };
+  const t = useCallback(
+    (section: keyof typeof translations.en, key: string) => {
+      // @ts-ignore - dynamic key access
+      return translations[language][section][key] || translations['en'][section][key] || key;
+    },
+    [language],
+  );
+
+  // A stable value, so components re-render only when the language really changes.
+  const value = useMemo(() => ({ language, setLanguage, t }), [language, setLanguage, t]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

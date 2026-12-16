@@ -1,25 +1,32 @@
 @import "tailwindcss";
 
+/* The palette is sage green (navy-*), burnt amber (gold-*) and concrete gray (paper).
+   The token names are kept from the first theme so existing class names still work. */
 @theme {
-  --color-navy-50: #f4f7fb;
-  --color-navy-100: #e6edf5;
-  --color-navy-200: #c9d7e8;
-  --color-navy-300: #9db4ce;
-  --color-navy-400: #6d8eaf;
-  --color-navy-500: #4a6f93;
-  --color-navy-600: #365778;
-  --color-navy-700: #274562;
-  --color-navy-800: #1b3550;
-  --color-navy-900: #12263c;
-  --color-navy-950: #0c1c2e;
+  --color-navy-50: #f1f5f2;
+  --color-navy-100: #e2eae4;
+  --color-navy-200: #cbd9cf;
+  --color-navy-300: #b4c8ba;
+  --color-navy-400: #7f9a88;
+  --color-navy-500: #4f6758;
+  --color-navy-600: #465d4f;
+  --color-navy-700: #395041;
+  --color-navy-800: #395041;
+  --color-navy-900: #415a4a;
+  --color-navy-950: #384e41;
 
-  --color-gold-400: #f6c453;
-  --color-gold-500: #f0b429;
-  --color-gold-600: #d49a12;
-  --color-gold-700: #a8780c;
+  --color-gold-400: #f6c79b;
+  --color-gold-500: #d9802e;
+  --color-gold-600: #b5611a;
+  --color-gold-700: #8f4510;
 
-  --color-paper: #f6f4ef;
-  --color-ink: #12263c;
+  /* Text needs a deeper sage than the surfaces that share its name. */
+  --text-color-navy-950: #1c2b21;
+  --text-color-navy-900: #1c2b21;
+  --text-color-navy-800: #2c4034;
+
+  --color-paper: #dfe0dd;
+  --color-ink: #1c2b21;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-odia: "Noto Sans Oriya", "Inter", system-ui, sans-serif;
@@ -28,10 +35,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps the target clear of the fixed header and the phone bar, for links and for keyboard focus. */
+    scroll-padding: 5.5rem 0 6rem;
   }
 
-  [id] {
-    scroll-margin-top: 5.5rem;
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
@@ -46,8 +55,8 @@
   }
 
   ::selection {
-    background: #f6c453;
-    color: #12263c;
+    background: #eaa565;
+    color: #273a2e;
   }
 }
 
@@ -61,13 +70,13 @@
   }
 
   .card {
-    @apply bg-white border border-slate-200 rounded-2xl shadow-[0_1px_2px_rgba(18,38,60,0.04),0_10px_28px_rgba(18,38,60,0.05)];
+    @apply bg-white border border-slate-200 rounded-2xl shadow-[0_1px_2px_rgba(39,58,46,0.04),0_10px_28px_rgba(39,58,46,0.05)];
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(18, 38, 60, 0.08);
+    box-shadow: 0 16px 34px rgba(39, 58, 46, 0.08);
   }
 
   .btn-navy {
@@ -79,8 +88,29 @@
   }
 
   .field {
-    @apply w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none focus:border-navy-700 focus:ring-1 focus:ring-navy-700;
+    @apply w-full bg-white border border-[#75907e] rounded-xl px-3 py-2.5 text-base text-navy-900 placeholder:text-slate-500 focus:outline-none focus:border-navy-700 focus:ring-1 focus:ring-navy-700;
   }
+}
+
+/* One focus ring for the whole site. It sits outside the cascade layers, so it also covers
+   elements that switch off the browser outline. */
+:root {
+  --focus-ring: #1c2b21;
+}
+
+.dark,
+:is(header.fixed, footer, .bg-navy-900) :focus-visible {
+  --focus-ring: #f6c79b;
+}
+
+:focus-visible:not([tabindex="-1"]),
+.field:focus-within {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 .dark {
@@ -89,30 +119,30 @@
 
 .dark body,
 .dark .bg-paper {
-  background-color: #0c1420;
-  color: #e8eef6;
+  background-color: #151a17;
+  color: #ebefec;
 }
 
 .dark .bg-white {
-  background-color: #162433;
+  background-color: #212925;
 }
 
 .dark .text-navy-950,
 .dark .text-navy-900,
 .dark .text-ink {
-  color: #eef3f9;
+  color: #f0f4f1;
 }
 
 .dark .text-navy-800,
 .dark .text-navy-700 {
-  color: #d5e0ec;
+  color: #d7e1da;
 }
 
 .dark .text-navy-600,
 .dark .text-navy-500,
 .dark .text-navy-400,
 .dark .text-navy-300 {
-  color: #b7c6d6;
+  color: #b9c7bd;
 }
 
 .dark .border-slate-200,
@@ -124,34 +154,34 @@
 .dark .bg-navy-50,
 .dark .hover\:bg-navy-50:hover,
 .dark .bg-navy-100 {
-  background-color: #1c2d42;
+  background-color: #2c3730;
 }
 
 .dark .card {
-  background-color: #162433;
+  background-color: #212925;
   border-color: rgba(255, 255, 255, 0.1);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
 .dark .btn-navy {
-  background-color: #2b4a6b;
+  background-color: #466351;
   color: #fff;
 }
 
 .dark .btn-navy:hover {
-  background-color: #35597f;
+  background-color: #54755f;
 }
 
 .dark .seg-active {
-  background-color: #f0b429;
-  border-color: #f0b429;
-  color: #12263c;
+  background-color: #d9802e;
+  border-color: #d9802e;
+  color: #1c2b21;
 }
 
 .dark .field {
-  background-color: #0f1b2b;
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #eef3f9;
+  background-color: #19201c;
+  border-color: #6f8577;
+  color: #f0f4f1;
 }
 
 .dark .bg-emerald-50 {
@@ -165,11 +195,11 @@
 .dark .bg-gold-500,
 .dark .bg-gold-400,
 .dark .hover\:bg-gold-400:hover {
-  color: #12263c;
+  color: #1c2b21;
 }
 
 .dark .text-gold-700 {
-  color: #f6c453;
+  color: #eaa565;
 }
 
 .dark img.bg-white {
@@ -177,16 +207,16 @@
 }
 
 .dark .field::placeholder {
-  color: #8ea0b5;
+  color: #93a498;
 }
 
 .dark .hover\:bg-navy-200:hover {
-  background-color: #24384f;
+  background-color: #36443b;
 }
 
 .dark .bg-slate-50,
 .dark .bg-slate-100 {
-  background-color: #1c2d42;
+  background-color: #2c3730;
 }
 
 .dark .text-emerald-700 {
@@ -203,25 +233,25 @@
 }
 
 .lab-axis {
-  stroke: #365778;
+  stroke: #465d4f;
   stroke-width: 1.5;
 }
 
 .lab-label {
-  fill: #365778;
+  fill: #465d4f;
 }
 
 .lab-curve {
-  stroke: #d49a12;
+  stroke: #b5611a;
 }
 
 .lab-shape {
-  stroke: #12263c;
-  fill: rgba(240, 180, 41, 0.18);
+  stroke: #273a2e;
+  fill: rgba(217, 128, 46, 0.18);
 }
 
 .lab-dot {
-  fill: #12263c;
+  fill: #273a2e;
 }
 
 .dark .lab-grid {
@@ -229,24 +259,24 @@
 }
 
 .dark .lab-axis {
-  stroke: #9db4ce;
+  stroke: #a8beae;
 }
 
 .dark .lab-label {
-  fill: #b7c6d6;
+  fill: #b9c7bd;
 }
 
 .dark .lab-curve {
-  stroke: #f6c453;
+  stroke: #eaa565;
 }
 
 .dark .lab-shape {
-  stroke: #e8eef6;
-  fill: rgba(246, 196, 83, 0.16);
+  stroke: #ebefec;
+  fill: rgba(234, 165, 101, 0.16);
 }
 
 .dark .lab-dot {
-  fill: #e8eef6;
+  fill: #ebefec;
 }
 
 @media print {
@@ -277,6 +307,17 @@
   }
 }
 
+.reveal {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.4s ease-out, translate 0.4s ease-out;
+}
+
+.reveal-shown {
+  opacity: 1;
+  translate: none;
+}
+
 .math-float {
   animation: math-float 14s ease-in-out infinite;
 }
@@ -288,15 +329,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 
-  .card,
-  .card:hover,
-  .math-float {
-    animation: none;
+  .card:hover {
     transform: none;
-    transition: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: none;
   }
 }

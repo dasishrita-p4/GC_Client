@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ganitachatasali.com/gc-client/sitemap.xml
+Sitemap: https://ganitachatasali.com/sitemap.xml

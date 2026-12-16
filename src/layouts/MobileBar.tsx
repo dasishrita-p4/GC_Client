@@ -24,7 +24,7 @@ export const MobileBar = () => {
         href={whatsappLink(message)}
         target="_blank"
         rel="noreferrer"
-        className="flex-1 inline-flex items-center justify-center gap-2 h-11 rounded-full bg-[#128C7E] text-white text-sm font-semibold"
+        className="flex-1 inline-flex items-center justify-center gap-2 h-11 rounded-full bg-[#0f7a6e] text-white text-sm font-semibold"
       >
         <MessageCircle className="w-4 h-4" />
         WhatsApp

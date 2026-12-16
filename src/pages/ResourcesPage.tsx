@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ClipboardList, ExternalLink, FileText, History, ListChecks, MessageCircle, PlayCircle, RotateCcw, Search, Sigma } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Seo } from "../components/Seo";
+import { pageSeo } from "../lib/seo";
 import { PageHeader } from "../components/learn/PageHeader";
 import { Segmented } from "../components/learn/Segmented";
 import { classGroups, labelOf, type ClassGroup } from "../data/learning";
@@ -134,10 +135,7 @@ export function ResourcesPage() {
 
   return (
     <div className="pt-24 sm:pt-28 pb-16">
-      <Seo
-        title={t({ en: "Free Learning Resources | Ganita Chatasali", od: "ମାଗଣା ଶିକ୍ଷା ସାମଗ୍ରୀ | ଗଣିତ ଚଟଶାଳୀ" })}
-        description="Free video lectures, printable formula sheets and maths practice for Classes 5 to graduate from Ganita Chatasali, Trisulia, Cuttack."
-      />
+      <Seo page={pageSeo.resources} />
       <div className="shell">
         <PageHeader
           eyebrow={t({ en: "Free resources", od: "ମାଗଣା ସାମଗ୍ରୀ" })}
@@ -200,6 +198,7 @@ export function ResourcesPage() {
           )}
         </p>
 
+        <h2 className="sr-only">{t({ en: "Resource list", od: "ସାମଗ୍ରୀ ତାଲିକା" })}</h2>
         {visible.length === 0 ? (
           <div className="mt-4 card p-8 text-center">
             <p className="text-lg font-bold text-navy-900">

@@ -20,8 +20,9 @@ export const Lectures = () => {
         <div className="grid lg:grid-cols-5 gap-6 items-center">
           <video
             controls
+            aria-label={tx(language, { en: 'Classroom demo video', od: 'ଶ୍ରେଣୀଗୃହ ଡେମୋ ଭିଡିଓ' })}
             playsInline
-            preload="metadata"
+            preload="none"
             poster={classroomVideo.poster}
             className="lg:col-span-3 w-full rounded-2xl bg-navy-950 aspect-video"
           >

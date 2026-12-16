@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { Photo } from '../components/Photo';
 import { SectionTitle } from '../components/SectionTitle';
 import { courses } from '../data/courses';
 import { facultyData, type Faculty as FacultyMember } from '../data/faculty';
@@ -28,13 +29,10 @@ function FacultyCard({ faculty }: { faculty: FacultyMember }) {
   return (
     <article className="card overflow-hidden self-start">
       <div className="relative aspect-[4/5] bg-navy-100">
-        <img
-          src={faculty.image}
+        <Photo
+          photo={faculty.image}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           alt={t(faculty.name)}
-          loading="lazy"
-          decoding="async"
-          width={640}
-          height={800}
           className="absolute inset-0 w-full h-full object-cover object-top"
         />
         <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950 via-navy-950/80 to-transparent">

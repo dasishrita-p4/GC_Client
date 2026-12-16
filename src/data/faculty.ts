@@ -1,10 +1,18 @@
-import kishoreImg from "../assets/Gallary/Kishore Kumar Roul -Physics Lecture.jpeg";
-import gitanjaliImg from "../assets/Gallary/Gitanjali Barik - Chemistry Lecture.jpeg";
-import rnSirImg from "../assets/Gallary/RN Sir- Biology Lecture.jpeg";
-import biologySir2Img from "../assets/Gallary/Biology Sir 2.jpeg";
-import prabhuImg from "../assets/Gallary/Prabhu Prasad Lenka -IT Lecture.jpeg";
-import ranaSirImg from "../assets/Gallary/Rana Sir -Advisor.jpeg";
-import santoshImg from "../assets/Gallary/Santosh Kumar Parida - Admin.jpeg";
+import kishore400 from "../assets/optimized/kishore-400.webp";
+import kishore800 from "../assets/optimized/kishore-800.webp";
+import gitanjali400 from "../assets/optimized/gitanjali-400.webp";
+import gitanjali800 from "../assets/optimized/gitanjali-800.webp";
+import rnSir400 from "../assets/optimized/rn-sir-400.webp";
+import rnSir800 from "../assets/optimized/rn-sir-800.webp";
+import biologySir400 from "../assets/optimized/biology-sir-2-400.webp";
+import biologySir800 from "../assets/optimized/biology-sir-2-800.webp";
+import prabhu400 from "../assets/optimized/prabhu-400.webp";
+import prabhu800 from "../assets/optimized/prabhu-800.webp";
+import ranaSir400 from "../assets/optimized/rana-sir-400.webp";
+import ranaSir800 from "../assets/optimized/rana-sir-800.webp";
+import santosh400 from "../assets/optimized/santosh-400.webp";
+import santosh800 from "../assets/optimized/santosh-800.webp";
+import { photoSource, type PhotoSource } from "../lib/photo";
 import type { Copy } from "../lib/text";
 
 export interface Faculty {
@@ -13,7 +21,7 @@ export interface Faculty {
   title: Copy;
   experience: Copy;
   specialization: Copy;
-  image: string;
+  image: PhotoSource;
   subject: Copy;
   /** Course subject names (see courses.ts) this person teaches. Used to list the matching courses. */
   teaches?: string[];
@@ -31,7 +39,7 @@ export const facultyData: Faculty[] = [
       en: "Mechanics, electrodynamics, and JEE/NEET physics",
       od: "ଯାନ୍ତ୍ରିକୀ, ବିଦ୍ୟୁତ୍ ଗତିବିଜ୍ଞାନ ଓ JEE/NEET ପଦାର୍ଥ ବିଜ୍ଞାନ",
     },
-    image: kishoreImg,
+    image: photoSource([[kishore400, 400], [kishore800, 800]], 1.25),
     subject: { en: "Physics", od: "ପଦାର୍ଥ ବିଜ୍ଞାନ" },
     teaches: ["Physics"],
   },
@@ -44,7 +52,7 @@ export const facultyData: Faculty[] = [
       en: "Organic, inorganic, and physical chemistry",
       od: "ଜୈବ, ଅଜୈବ ଓ ଭୌତିକ ରସାୟନ",
     },
-    image: gitanjaliImg,
+    image: photoSource([[gitanjali400, 400], [gitanjali800, 800]], 1.25),
     subject: { en: "Chemistry", od: "ରସାୟନ ବିଜ୍ଞାନ" },
     teaches: ["Chemistry"],
   },
@@ -57,7 +65,7 @@ export const facultyData: Faculty[] = [
       en: "Botany, zoology, and NEET preparation",
       od: "ଉଦ୍ଭିଦ ବିଜ୍ଞାନ, ପ୍ରାଣୀ ବିଜ୍ଞାନ ଓ NEET ପ୍ରସ୍ତୁତି",
     },
-    image: rnSirImg,
+    image: photoSource([[rnSir400, 400], [rnSir800, 800]], 1.25),
     subject: { en: "Biology", od: "ଜୀବବିଜ୍ଞାନ" },
     teaches: ["Biology"],
   },
@@ -70,7 +78,7 @@ export const facultyData: Faculty[] = [
       en: "Human physiology, genetics, and CHSE biology",
       od: "ମାନବ ଶରୀରତତ୍ତ୍ୱ, ଆନୁବଂଶିକତା ଓ CHSE ଜୀବବିଜ୍ଞାନ",
     },
-    image: biologySir2Img,
+    image: photoSource([[biologySir400, 400], [biologySir800, 800]], 1.25),
     subject: { en: "Biology", od: "ଜୀବବିଜ୍ଞାନ" },
     teaches: ["Biology"],
   },
@@ -83,7 +91,7 @@ export const facultyData: Faculty[] = [
       en: "Information technology, programming, and computer science",
       od: "ସୂଚନା ପ୍ରଯୁକ୍ତି, ପ୍ରୋଗ୍ରାମିଂ ଓ କମ୍ପ୍ୟୁଟର ବିଜ୍ଞାନ",
     },
-    image: prabhuImg,
+    image: photoSource([[prabhu400, 400], [prabhu800, 800]], 1.25),
     subject: { en: "Information Technology", od: "ସୂଚନା ପ୍ରଯୁକ୍ତି" },
     teaches: ["IT"],
   },
@@ -96,7 +104,7 @@ export const facultyData: Faculty[] = [
       en: "Academic planning, career guidance, and curriculum",
       od: "ଶିକ୍ଷା ଯୋଜନା, କ୍ୟାରିୟର ମାର୍ଗଦର୍ଶନ ଓ ପାଠ୍ୟକ୍ରମ",
     },
-    image: ranaSirImg,
+    image: photoSource([[ranaSir400, 400], [ranaSir800, 800]], 1.25),
     subject: { en: "Academic Advisor", od: "ଶିକ୍ଷା ପରାମର୍ଶ" },
   },
   {
@@ -108,7 +116,7 @@ export const facultyData: Faculty[] = [
       en: "Student welfare, operations, and academic coordination",
       od: "ଛାତ୍ର କଲ୍ୟାଣ, ପରିଚାଳନା ଓ ଶିକ୍ଷା ସମନ୍ୱୟ",
     },
-    image: santoshImg,
+    image: photoSource([[santosh400, 400], [santosh800, 800]], 1.25),
     subject: { en: "Administration", od: "ପ୍ରଶାସନ" },
   },
 ];

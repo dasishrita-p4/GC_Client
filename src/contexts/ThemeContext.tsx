@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
@@ -19,9 +19,21 @@ function systemTheme(): ResolvedTheme {
 }
 
 function readPreference(): ThemePreference {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved === "light" || saved === "dark" || saved === "system") return saved;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "light" || saved === "dark" || saved === "system") return saved;
+  } catch {
+    // Storage can be blocked. Follow the device setting.
+  }
   return "system";
+}
+
+function savePreference(theme: ThemePreference) {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // The choice still applies until the page is closed.
+  }
 }
 
 function applyTheme(resolved: ResolvedTheme) {
@@ -47,20 +59,22 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const setPreference = useCallback((theme: ThemePreference) => {
     setPreferenceState(theme);
-    localStorage.setItem(STORAGE_KEY, theme);
+    savePreference(theme);
   }, []);
 
   const cyclePreference = useCallback(() => {
     setPreferenceState((current) => {
       const order: ThemePreference[] = ["light", "dark", "system"];
       const next = order[(order.indexOf(current) + 1) % order.length];
-      localStorage.setItem(STORAGE_KEY, next);
+      savePreference(next);
       return next;
     });
   }, []);
 
+  const value = useMemo(() => ({ preference, resolved, setPreference, cyclePreference }), [preference, resolved, setPreference, cyclePreference]);
+
   return (
-    <ThemeContext.Provider value={{ preference, resolved, setPreference, cyclePreference }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );

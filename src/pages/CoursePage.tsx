@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CalendarClock, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Seo } from '../components/Seo';
+import { courseSeo } from '../lib/courseSeo';
 import { courses, getCourse, subjectLabel } from '../data/courses';
 import { enquiryTo, homeHash, phoneDisplay, PHONE_TEL, whatsappLink } from '../lib/contact';
 import { tx } from '../lib/text';
@@ -12,7 +14,9 @@ export function CoursePage() {
   const { language } = useLanguage();
   const course = getCourse(courseId ?? '');
 
-  if (!course) return <NotFound />;
+  const seo = useMemo(() => course && courseSeo(course), [course]);
+
+  if (!course || !seo) return <NotFound />;
 
   const title = tx(language, course.title);
   const message = tx(language, {
@@ -22,10 +26,7 @@ export function CoursePage() {
 
   return (
     <article className="pt-24 sm:pt-28 pb-16">
-      <Seo
-        title={`${course.title.en} in Cuttack | Ganita Chatasali`}
-        description={course.seoDescription}
-      />
+      <Seo page={seo} />
       <div className="shell">
         <a
           href={homeHash('courses')}

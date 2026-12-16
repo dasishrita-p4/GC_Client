@@ -1,6 +1,5 @@
 import React from 'react';
 import { cn } from '../lib/utils';
-import { type HTMLMotionProps, motion, useReducedMotion } from 'framer-motion';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
@@ -11,12 +10,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   rel?: string;
 }
 
-export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps & HTMLMotionProps<'button'> & HTMLMotionProps<'a'>>(
+export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', asChild, href, children, ...props }, ref) => {
-    const reduce = useReducedMotion();
-    const tap = reduce ? undefined : { scale: 0.98 };
     const baseClasses = cn(
-      'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 cursor-pointer text-center',
+      'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[color,background-color,border-color,scale] duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 cursor-pointer text-center',
       {
         'bg-gold-500 text-navy-950 hover:bg-gold-400': variant === 'primary',
         'bg-white text-navy-900 border border-slate-300 hover:border-navy-400': variant === 'secondary',
@@ -43,27 +40,25 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
 
     if (href) {
       return (
-        <motion.a
+        <a
           ref={ref as React.Ref<HTMLAnchorElement>}
           href={href}
-          whileTap={tap}
           className={baseClasses}
-          {...(props as HTMLMotionProps<'a'>)}
+          {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
         >
           {children}
-        </motion.a>
+        </a>
       );
     }
 
     return (
-      <motion.button
+      <button
         ref={ref as React.Ref<HTMLButtonElement>}
-        whileTap={tap}
         className={baseClasses}
-        {...(props as HTMLMotionProps<'button'>)}
+        {...props}
       >
         {children}
-      </motion.button>
+      </button>
     );
   }
 );

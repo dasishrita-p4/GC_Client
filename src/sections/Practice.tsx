@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, CalendarCheck, FlaskConical, Library, ListChecks } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, FlaskConical, Library, ListChecks, ListTodo, Timer } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Reveal } from "../components/Reveal";
 import { practiceLinks, type PracticeLink } from "../data/practiceLinks";
@@ -12,6 +12,8 @@ const icons: Record<PracticeLink["id"], typeof BookOpen> = {
   quiz: ListChecks,
   formulas: BookOpen,
   resources: Library,
+  exams: Timer,
+  planner: ListTodo,
 };
 
 export const Practice = () => {
@@ -33,7 +35,7 @@ export const Practice = () => {
           </p>
         </div>
 
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {practiceLinks.map((link, index) => {
             const Icon = icons[link.id];
             const body = (

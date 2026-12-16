@@ -1,7 +1,7 @@
 import type { Copy } from "../lib/text";
 
 export type PracticeLink = {
-  id: "lab" | "daily" | "quiz" | "formulas" | "resources";
+  id: "lab" | "daily" | "quiz" | "formulas" | "resources" | "exams" | "planner";
   to: string;
   hash?: string;
   label: Copy;
@@ -53,6 +53,24 @@ export const practiceLinks: PracticeLink[] = [
     description: {
       en: "Videos, formula sheets and practice sets, filtered by class.",
       od: "ଭିଡିଓ, ସୂତ୍ର ପତ୍ର ଓ ଅଭ୍ୟାସ ସେଟ୍, କକ୍ଷା ଅନୁସାରେ।",
+    },
+  },
+  {
+    id: "exams",
+    to: "/exam-countdown",
+    label: { en: "Exam Countdown", od: "ପରୀକ୍ଷା କାଉଣ୍ଟଡାଉନ୍" },
+    description: {
+      en: "Add your exam dates and see the time left for each.",
+      od: "ପରୀକ୍ଷା ତାରିଖ ଯୋଡ଼ନ୍ତୁ ଓ ବାକି ସମୟ ଦେଖନ୍ତୁ।",
+    },
+  },
+  {
+    id: "planner",
+    to: "/study-planner",
+    label: { en: "Study Planner", od: "ଅଧ୍ୟୟନ ଯୋଜନା" },
+    description: {
+      en: "Plan daily study tasks and track your weekly progress.",
+      od: "ଦୈନିକ ପଢ଼ା ଯୋଜନା କରନ୍ତୁ ଓ ସାପ୍ତାହିକ ପ୍ରଗତି ଦେଖନ୍ତୁ।",
     },
   },
 ];

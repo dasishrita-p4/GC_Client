@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarCheck, CheckCircle2, Flame, Target, Trophy, XCircle } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Seo } from "../components/Seo";
+import { pageSeo } from "../lib/seo";
 import { PageHeader } from "../components/learn/PageHeader";
 import { Segmented } from "../components/learn/Segmented";
 import { ChoiceButton, type ChoiceState } from "../components/learn/ChoiceButton";
@@ -54,6 +55,17 @@ export function DailyChallengePage() {
   const done = completedDates(store);
   const { attempted, correct } = totals(store);
 
+  const result = useRef<HTMLElement>(null);
+  const justSubmitted = useRef(false);
+
+  // The submit button disappears after answering, so focus moves on to the solution.
+  useEffect(() => {
+    if (!submitted || !justSubmitted.current) return;
+    justSubmitted.current = false;
+    result.current?.focus({ preventScroll: true });
+    result.current?.scrollIntoView({ block: "nearest" });
+  }, [submitted]);
+
   const changeDifficulty = (next: Difficulty) => {
     setDifficulty(next);
     setPicked(null);
@@ -61,6 +73,7 @@ export function DailyChallengePage() {
 
   const submit = () => {
     if (picked === null) return;
+    justSubmitted.current = true;
     setStore((current) => {
       if (current.attempts[key]) return current;
       return {
@@ -82,10 +95,7 @@ export function DailyChallengePage() {
   const week = Array.from({ length: 7 }, (_, i) => shiftDateKey(today, i - 6));
   return (
     <div className="pt-24 sm:pt-28 pb-16">
-      <Seo
-        title={t({ en: "Daily Maths Challenge | Ganita Chatasali", od: "ଦୈନିକ ଗଣିତ ଚ୍ୟାଲେଞ୍ଜ | ଗଣିତ ଚଟଶାଳୀ" })}
-        description="One new mathematics question every day at three levels, with step-by-step solutions and a learning streak. Free practice from Ganita Chatasali, Cuttack."
-      />
+      <Seo page={pageSeo.dailyChallenge} />
       <div className="shell">
         <PageHeader
           eyebrow={t({ en: "Daily practice", od: "ଦୈନିକ ଅଭ୍ୟାସ" })}
@@ -110,6 +120,7 @@ export function DailyChallengePage() {
                   <li key={day} className="flex flex-col items-center gap-1">
                     <span
                       className={`w-6 h-6 rounded-full inline-flex items-center justify-center ${completed ? "bg-gold-500 text-navy-950" : "bg-navy-50 border border-navy-100"}`}
+                      role="img"
                       aria-label={completed ? t({ en: "Completed", od: "ସମ୍ପୂର୍ଣ୍ଣ" }) : t({ en: "Not completed", od: "ଅସମ୍ପୂର୍ଣ୍ଣ" })}
                     >
                       {completed && <CalendarCheck className="w-3.5 h-3.5" />}
@@ -172,7 +183,7 @@ export function DailyChallengePage() {
             )}
           </article>
 
-          <aside className="lg:col-span-5" aria-live="polite">
+          <aside ref={result} tabIndex={-1} className="lg:col-span-5" aria-label={t({ en: "Solution and help", od: "ସମାଧାନ ଓ ସହାୟତା" })}>
             {submitted ? (
               <div className="card p-5 sm:p-6">
                 <p className={`flex items-center gap-2 text-lg font-bold ${attempt.correct ? "text-emerald-700" : "text-rose-700"}`}>
