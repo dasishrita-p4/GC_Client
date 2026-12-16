@@ -3,7 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { EMAIL, MAPS_URL, YOUTUBE_URL, homeHash, phoneDisplay, whatsappLink } from '../lib/contact';
 import { tx } from '../lib/text';
 import { practiceLinks } from '../data/practiceLinks';
-import logoImg from '../assets/Gallary/logo.jpeg';
+import logoImg from '../assets/optimized/logo-96.webp';
 
 export const Footer = () => {
   const { language, t } = useLanguage();
@@ -32,7 +32,7 @@ export const Footer = () => {
       <div className="shell py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
-            <img src={logoImg} alt="" className="w-10 h-10 rounded-lg object-cover bg-white" />
+            <img src={logoImg} alt="" width={40} height={40} className="w-10 h-10 rounded-lg object-cover bg-white" />
             <div>
               <p className="text-white font-bold leading-tight">Ganita Chatasali</p>
               <p className="text-xs text-gold-400">+2 Science Coaching</p>
@@ -41,8 +41,8 @@ export const Footer = () => {
           <p className="text-sm leading-relaxed text-navy-200">{t('footer', 'description')}</p>
         </div>
 
-        <div>
-          <h2 className="text-white text-sm font-bold tracking-wide mb-4">{t('footer', 'quickLinks')}</h2>
+        <nav aria-labelledby="footer-quick">
+          <h2 id="footer-quick" className="text-white text-sm font-bold tracking-wide mb-4">{t('footer', 'quickLinks')}</h2>
           <ul className="space-y-2.5 text-sm">
             {links.map((link) => (
               <li key={link.href}>
@@ -50,10 +50,10 @@ export const Footer = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h2 className="text-white text-sm font-bold tracking-wide mb-4">{t('footer', 'courses')}</h2>
+        <nav aria-labelledby="footer-courses">
+          <h2 id="footer-courses" className="text-white text-sm font-bold tracking-wide mb-4">{t('footer', 'courses')}</h2>
           <ul className="space-y-2.5 text-sm">
             {courseLinks.map((course) => (
               <li key={course.to}>
@@ -63,10 +63,10 @@ export const Footer = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h2 className="text-white text-sm font-bold tracking-wide mb-4">{t('navbar', 'practice')}</h2>
+        <nav aria-labelledby="footer-practice">
+          <h2 id="footer-practice" className="text-white text-sm font-bold tracking-wide mb-4">{t('navbar', 'practice')}</h2>
           <ul className="space-y-2.5 text-sm">
             {practiceLinks.map((link) => (
               <li key={link.id}>
@@ -78,7 +78,7 @@ export const Footer = () => {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div>
           <h2 className="text-white text-sm font-bold tracking-wide mb-4">{t('footer', 'contact')}</h2>
@@ -89,7 +89,7 @@ export const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="tel:+917978430977" className="text-gold-400 hover:text-gold-300 font-medium">
+              <a href="tel:+917978430977" className="text-gold-400 hover:text-white font-medium">
                 {phoneDisplay(language)}
               </a>
             </li>

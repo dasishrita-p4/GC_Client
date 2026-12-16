@@ -8,7 +8,7 @@ import { cn } from '../lib/utils';
 import { homeHash } from '../lib/contact';
 import { tx } from '../lib/text';
 import { practiceLinks, type PracticeLink } from '../data/practiceLinks';
-import logoImg from '../assets/Gallary/logo.jpeg';
+import logoImg from '../assets/optimized/logo-96.webp';
 
 const practiceRoutes = practiceLinks.filter((link) => !link.hash).map((link) => link.to);
 
@@ -61,7 +61,7 @@ function PracticeMenu({ active }: { active: boolean }) {
         ref={button}
         type="button"
         aria-expanded={open}
-        aria-controls="practice-menu"
+        aria-controls={open ? 'practice-menu' : undefined}
         onClick={() => setOpen((value) => !value)}
         className={cn('inline-flex items-center gap-1 text-sm font-medium hover:text-white cursor-pointer', active ? 'text-gold-400' : 'text-navy-100')}
       >
@@ -93,6 +93,7 @@ function PracticeMenu({ active }: { active: boolean }) {
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { language, setLanguage, t } = useLanguage();
   const { preference, cyclePreference } = useTheme();
   const { hash, pathname } = useLocation();
@@ -100,7 +101,7 @@ export const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 8);
     handleScroll();
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -111,6 +112,17 @@ export const Navbar = () => {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsMobileMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isMobileMenuOpen]);
 
   const navLinks = [
     { name: t('navbar', 'home'), href: homeHash('home') },
@@ -148,6 +160,18 @@ export const Navbar = () => {
       : preference === 'light'
         ? (t('navbar', 'themeLight') as string)
         : (t('navbar', 'themeSystem') as string);
+  const navLabel = tx(language, { en: 'Main menu', od: 'ମୁଖ୍ୟ ମେନୁ' });
+  const languageSwitch =
+    language === 'en' ? (
+      <>
+        <span lang="or">ଓଡ଼ିଆ</span>
+        <span className="sr-only">: switch to Odia</span>
+      </>
+    ) : (
+      <span lang="en">
+        EN<span className="sr-only">: switch to English</span>
+      </span>
+    );
   const ThemeIcon = preference === 'dark' ? Moon : preference === 'light' ? Sun : Monitor;
 
   return (
@@ -155,14 +179,14 @@ export const Navbar = () => {
       <div className="shell">
         <div className="flex items-center justify-between h-16 sm:h-[4.25rem]">
           <a href={homeHash('home')} className="flex items-center gap-2.5 min-w-0">
-            <img src={logoImg} alt="" className="w-10 h-10 rounded-lg object-cover bg-white shrink-0" />
+            <img src={logoImg} alt="" width={40} height={40} className="w-10 h-10 rounded-lg object-cover bg-white shrink-0" />
             <span className="min-w-0">
               <span className="block text-sm sm:text-base font-bold leading-tight truncate">Ganita Chatasali</span>
               <span className="block text-[10px] sm:text-xs text-gold-400 font-medium tracking-wide">+2 Science Coaching</span>
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav aria-label={navLabel} className="hidden lg:flex items-center gap-6">
             {navLinks.slice(0, 2).map(renderDesktopLink)}
             <PracticeMenu active={practiceActive} />
             {navLinks.slice(2).map(renderDesktopLink)}
@@ -178,9 +202,9 @@ export const Navbar = () => {
             <button
               type="button"
               onClick={() => setLanguage(language === 'en' ? 'od' : 'en')}
-              className="text-sm font-semibold text-gold-400 hover:text-gold-300 cursor-pointer"
+              className="text-sm font-semibold text-gold-400 hover:text-white cursor-pointer"
             >
-              {language === 'en' ? 'ଓଡ଼ିଆ' : 'EN'}
+              {languageSwitch}
             </button>
             <Button href={homeHash('enroll')} size="sm">
               {t('navbar', 'enrollNow')}
@@ -193,7 +217,7 @@ export const Navbar = () => {
               onClick={() => setLanguage(language === 'en' ? 'od' : 'en')}
               className="text-xs font-semibold text-gold-400 px-2.5 py-1.5 cursor-pointer"
             >
-              {language === 'en' ? 'ଓଡ଼ିଆ' : 'EN'}
+              {languageSwitch}
             </button>
             <button
               type="button"
@@ -205,10 +229,12 @@ export const Navbar = () => {
               <ThemeIcon className="w-4 h-4" />
             </button>
             <button
+              ref={menuButton}
               type="button"
               className="p-2 rounded-lg text-white cursor-pointer"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               aria-expanded={isMobileMenuOpen}
+              aria-controls={isMobileMenuOpen ? 'mobile-menu' : undefined}
               aria-label={isMobileMenuOpen ? (t('navbar', 'closeMenu') as string) : (t('navbar', 'openMenu') as string)}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -218,7 +244,7 @@ export const Navbar = () => {
       </div>
 
       {isMobileMenuOpen && (
-        <nav className="lg:hidden border-t border-white/10 bg-navy-950 px-4 py-3">
+        <nav id="mobile-menu" aria-label={navLabel} className="lg:hidden border-t border-white/10 bg-navy-950 px-4 py-3 max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain">
           {navLinks.map((link) => (
             <a
               key={link.href}

@@ -5,7 +5,8 @@ import { Button } from "../components/Button";
 import { Stats } from "./Stats";
 import { PHONE_TEL, enquiryTo, homeHash, phoneDisplay } from "../lib/contact";
 import { tx } from "../lib/text";
-import classroom from "../assets/Gallary/Gallary photo 1.jpeg";
+import { Photo } from "../components/Photo";
+import { classroomPhoto } from "../data/gallery";
 
 const glyphs: { label: string; top: string; left?: string; right?: string; delay: string }[] = [
   { label: "π", top: "10%", left: "4%", delay: "0s" },
@@ -99,8 +100,11 @@ export const Hero = () => {
         </div>
 
         <div className="relative">
-          <img
-            src={classroom}
+          <Photo
+            photo={classroomPhoto}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            loading="eager"
+            fetchPriority="high"
             alt={tx(language, {
               en: "Students in a Ganita Chatasali classroom during a science lesson",
               od: "ଗଣିତ ଚଟଶାଳୀର ଶ୍ରେଣୀଗୃହରେ ବିଜ୍ଞାନ କ୍ଲାସ୍",

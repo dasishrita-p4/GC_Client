@@ -106,6 +106,9 @@ function ClassQuestions() {
   const answered = picked !== null;
   const correct = picked === question.answer;
 
+  const prompt = useRef<HTMLHeadingElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+
   const choose = (index: number) => {
     if (answered) return;
     setPicked(index);
@@ -114,11 +117,15 @@ function ClassQuestions() {
   const next = () => {
     setPicked(null);
     setStep((current) => (current + 1) % questions.length);
+    // The button just pressed disappears with the old answer.
+    prompt.current?.focus();
   };
 
   useEffect(() => {
     if (picked === null) return;
-    document.getElementById('concept-result')?.scrollIntoView({ block: 'nearest' });
+    // The choices are disabled once answered, which would drop keyboard focus.
+    result.current?.focus({ preventScroll: true });
+    result.current?.scrollIntoView({ block: 'nearest' });
   }, [picked, step]);
 
   return (
@@ -144,7 +151,7 @@ function ClassQuestions() {
           </div>
 
           <div className="lg:col-span-7 card p-5 sm:p-7">
-            <h3 className="text-xl sm:text-2xl font-bold text-navy-950 leading-snug">
+            <h3 ref={prompt} tabIndex={-1} className="text-xl sm:text-2xl font-bold text-navy-950 leading-snug">
               {tx(language, question.prompt)}
             </h3>
             <div className="mt-5 grid gap-3">
@@ -175,7 +182,7 @@ function ClassQuestions() {
             </div>
 
             {answered && (
-              <div id="concept-result" className="mt-5 rounded-2xl bg-navy-50 border border-navy-100 p-4 scroll-mb-28">
+              <div id="concept-result" ref={result} tabIndex={-1} className="mt-5 rounded-2xl bg-navy-50 border border-navy-100 p-4">
                 <p className="text-sm font-bold text-navy-900">
                   {correct
                     ? tx(language, { en: 'Correct. Here is the reason.', od: 'ଠିକ୍। କାରଣଟି ଏହିଠି।' })
@@ -275,7 +282,7 @@ export const ConceptLab = () => {
                 role="tab"
                 type="button"
                 aria-selected={selected}
-                aria-controls={`lab-panel-${tab.id}`}
+                aria-controls={selected ? `lab-panel-${tab.id}` : undefined}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(tab.id)}
                 className={cn(
@@ -290,7 +297,7 @@ export const ConceptLab = () => {
           })}
         </div>
 
-        <div id={`lab-panel-${active}`} role="tabpanel" aria-labelledby={`lab-tab-${active}`} className="mt-5">
+        <div id={`lab-panel-${active}`} role="tabpanel" tabIndex={0} aria-labelledby={`lab-tab-${active}`} className="mt-5">
           <Suspense
             fallback={
               <div className="card h-80 flex items-center justify-center text-navy-600">

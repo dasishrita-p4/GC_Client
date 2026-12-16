@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { CheckCircle2, Copy, Mail, MessageCircle, Pencil } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Button } from './Button';
@@ -97,7 +97,18 @@ export function EnquiryForm({ initialCourse, initialIntent }: Props) {
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [attempted, setAttempted] = useState(false);
   const [prepared, setPrepared] = useState<string | null>(null);
+  const readyRef = useRef<HTMLDivElement>(null);
+  const wasPrepared = useRef(false);
   const [copyState, setCopyState] = useState<'idle' | 'done' | 'failed'>('idle');
+
+  // The form and the confirmation replace each other, so focus follows whichever is now on screen.
+  useEffect(() => {
+    const ready = prepared !== null;
+    if (ready === wasPrepared.current) return;
+    wasPrepared.current = ready;
+    if (ready) readyRef.current?.focus();
+    else (formRef.current?.elements.namedItem('student') as HTMLElement | null)?.focus();
+  }, [prepared]);
 
   const demo = values.intent === 'demo';
   const courseTitle = values.course ? getCourse(values.course)?.title.en : undefined;
@@ -153,7 +164,7 @@ export function EnquiryForm({ initialCourse, initialIntent }: Props) {
   if (prepared) {
     const subject = demo ? 'Free demo class request - Ganita Chatasali' : 'Admission enquiry - Ganita Chatasali';
     return (
-      <div role="status" className="py-4">
+      <div ref={readyRef} tabIndex={-1} className="py-4">
         <CheckCircle2 className="w-10 h-10 text-gold-700" aria-hidden="true" />
         <h3 className="mt-3 text-2xl font-bold text-navy-900">{label('Your message is ready', 'ଆପଣଙ୍କ ବାର୍ତ୍ତା ପ୍ରସ୍ତୁତ')}</h3>
         <p className="mt-2 text-navy-600 leading-relaxed">

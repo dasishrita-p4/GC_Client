@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Bookmark, BookmarkCheck, Check, Copy as CopyIcon, Printer, Search } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Seo } from "../components/Seo";
+import { pageSeo } from "../lib/seo";
 import { PageHeader } from "../components/learn/PageHeader";
 import { Segmented } from "../components/learn/Segmented";
 import { useStoredState } from "../hooks/useStoredState";
@@ -137,10 +138,7 @@ export function FormulaLibraryPage() {
 
   return (
     <div className="pt-24 sm:pt-28 pb-16 print:pt-0">
-      <Seo
-        title={t({ en: "Maths Formula Library | Ganita Chatasali", od: "ଗଣିତ ସୂତ୍ର ସଂଗ୍ରହ | ଗଣିତ ଚଟଶାଳୀ" })}
-        description="Searchable mathematics formulas for Classes 5 to 12 and graduate students: algebra, geometry, trigonometry, mensuration, statistics, coordinate geometry and calculus, with examples."
-      />
+      <Seo page={pageSeo.formulas} />
       <div className="shell">
         <PageHeader
           eyebrow={t({ en: "Formula library", od: "ସୂତ୍ର ସଂଗ୍ରହ" })}

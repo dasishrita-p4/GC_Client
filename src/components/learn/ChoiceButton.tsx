@@ -1,4 +1,6 @@
 import { Check, X } from "lucide-react";
+import { useLanguage } from "../../contexts/LanguageContext";
+import { tx } from "../../lib/text";
 import { cn } from "../../lib/utils";
 
 export type ChoiceState = "idle" | "selected" | "correct" | "wrong" | "muted";
@@ -24,6 +26,15 @@ export function ChoiceButton({
   disabled?: boolean;
   onSelect: () => void;
 }) {
+  const { language } = useLanguage();
+  // Colour and icon alone do not reach screen readers.
+  const verdict =
+    state === "correct"
+      ? tx(language, { en: "Correct answer", od: "ଠିକ୍ ଉତ୍ତର" })
+      : state === "wrong"
+        ? tx(language, { en: "Your answer, incorrect", od: "ଆପଣଙ୍କ ଉତ୍ତର, ଭୁଲ" })
+        : null;
+
   return (
     <button
       type="button"
@@ -39,7 +50,10 @@ export function ChoiceButton({
         <span className="mt-0.5 w-6 h-6 rounded-full border border-current/20 inline-flex items-center justify-center text-xs shrink-0">
           {state === "correct" ? <Check className="w-3.5 h-3.5" /> : state === "wrong" ? <X className="w-3.5 h-3.5" /> : String.fromCharCode(65 + index)}
         </span>
-        <span>{label}</span>
+        <span>
+          {label}
+          {verdict && <span className="sr-only"> ({verdict})</span>}
+        </span>
       </span>
     </button>
   );

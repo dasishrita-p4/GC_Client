@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, RotateCcw, Settings2, Trophy, XCircle } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Seo } from "../components/Seo";
+import { pageSeo } from "../lib/seo";
 import { PageHeader } from "../components/learn/PageHeader";
 import { Segmented } from "../components/learn/Segmented";
 import { ChoiceButton } from "../components/learn/ChoiceButton";
@@ -119,6 +120,22 @@ export function QuizPage() {
     return () => window.clearInterval(id);
   }, [phase, deadline, finish]);
 
+  const stage = useRef<HTMLDivElement>(null);
+  const lastPhase = useRef(phase);
+
+  // Each step replaces the last one, including the button that was pressed, so focus moves to the new step.
+  useEffect(() => {
+    if (lastPhase.current === phase) return;
+    lastPhase.current = phase;
+    stage.current?.focus({ preventScroll: true });
+  }, [phase]);
+
+  const stageLabel = {
+    setup: t({ en: "Quiz settings", od: "କୁଇଜ୍ ସେଟିଂସ୍" }),
+    running: t({ en: "Quiz questions", od: "କୁଇଜ୍ ପ୍ରଶ୍ନ" }),
+    review: t({ en: "Quiz results", od: "କୁଇଜ୍ ଫଳାଫଳ" }),
+  }[phase];
+
   const choose = (index: number) => {
     setAnswers((list) => list.map((value, i) => (i === current ? index : value)));
   };
@@ -128,10 +145,7 @@ export function QuizPage() {
 
   return (
     <div className="pt-24 sm:pt-28 pb-16">
-      <Seo
-        title={t({ en: "Maths Quiz by Class and Topic | Ganita Chatasali", od: "କକ୍ଷା ଓ ବିଷୟ ଅନୁଯାୟୀ ଗଣିତ କୁଇଜ୍ | ଗଣିତ ଚଟଶାଳୀ" })}
-        description="Free multiple-choice maths quizzes for Classes 5 to 12 and graduate students, with a timer option, answer review and step-by-step explanations."
-      />
+      <Seo page={pageSeo.quiz} />
       <div className="shell">
         <PageHeader
           eyebrow={t({ en: "Quick quiz", od: "ଶୀଘ୍ର କୁଇଜ୍" })}
@@ -142,6 +156,7 @@ export function QuizPage() {
           })}
         />
 
+        <div ref={stage} tabIndex={-1} role="group" aria-label={stageLabel}>
         {phase === "setup" && (
           <div className="mt-8 grid lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-8 card p-5 sm:p-7 space-y-6">
@@ -238,18 +253,21 @@ export function QuizPage() {
         {phase === "running" && questions[current] && (
           <div className="mt-8 max-w-3xl">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-navy-700">
+              <p className="text-sm font-semibold text-navy-700" role="status">
                 {t({ en: "Question", od: "ପ୍ରଶ୍ନ" })} {current + 1} / {questions.length}
               </p>
               {deadline !== null && (
                 <p
                   className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold tabular-nums", remaining <= 30 ? "bg-rose-50 text-rose-700" : "bg-navy-50 text-navy-800")}
-                  aria-live={remaining <= 30 ? "polite" : "off"}
                 >
                   <Clock className="w-4 h-4" />
                   {formatTime(remaining)}
                 </p>
               )}
+              {/* Announced twice, not on every tick. */}
+              <p className="sr-only" role="status">
+                {deadline !== null && remaining <= 30 && remaining > 0 && (remaining > 10 ? t({ en: "30 seconds left", od: "30 ସେକେଣ୍ଡ ବାକି" }) : t({ en: "10 seconds left", od: "10 ସେକେଣ୍ଡ ବାକି" }))}
+              </p>
             </div>
             <div
               className="mt-3 h-2 rounded-full bg-navy-100 overflow-hidden"
@@ -369,7 +387,9 @@ export function QuizPage() {
               </div>
             </aside>
 
-            <ol className="lg:col-span-8 space-y-4">
+            <div className="lg:col-span-8">
+            <h2 className="sr-only">{t({ en: "Answer review", od: "ଉତ୍ତର ସମୀକ୍ଷା" })}</h2>
+            <ol className="space-y-4">
               {questions.map((q, i) => {
                 const picked = answers[i];
                 const right = picked === q.answer;
@@ -395,8 +415,10 @@ export function QuizPage() {
                 );
               })}
             </ol>
+            </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
