@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { EMAIL, MAPS_URL, YOUTUBE_URL, homeHash, phoneDisplay, whatsappLink } from '../lib/contact';
 import { tx } from '../lib/text';
+import { practiceLinks } from '../data/practiceLinks';
 import logoImg from '../assets/Gallary/logo.jpeg';
 
 export const Footer = () => {
@@ -12,6 +13,8 @@ export const Footer = () => {
     { label: t('navbar', 'about') as string, href: homeHash('about') },
     { label: t('navbar', 'courses') as string, href: homeHash('courses') },
     { label: t('navbar', 'faculty') as string, href: homeHash('faculty') },
+    { label: t('navbar', 'lectures') as string, href: homeHash('lectures') },
+    { label: t('navbar', 'results') as string, href: homeHash('results') },
     { label: t('navbar', 'gallery') as string, href: homeHash('gallery') },
     { label: t('navbar', 'contact') as string, href: homeHash('contact') },
   ];
@@ -25,8 +28,8 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="bg-navy-950 text-navy-100">
-      <div className="shell py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="bg-navy-950 text-navy-100 print:hidden">
+      <div className="shell py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
             <img src={logoImg} alt="" className="w-10 h-10 rounded-lg object-cover bg-white" />
@@ -57,6 +60,21 @@ export const Footer = () => {
                 <Link to={course.to} className="hover:text-white">
                   {tx(language, course)}
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-white text-sm font-bold tracking-wide mb-4">{t('navbar', 'practice')}</h2>
+          <ul className="space-y-2.5 text-sm">
+            {practiceLinks.map((link) => (
+              <li key={link.id}>
+                {link.hash ? (
+                  <a href={homeHash(link.hash)} className="hover:text-white">{tx(language, link.label)}</a>
+                ) : (
+                  <Link to={link.to} className="hover:text-white">{tx(language, link.label)}</Link>
+                )}
               </li>
             ))}
           </ul>

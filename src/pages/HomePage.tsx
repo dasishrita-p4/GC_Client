@@ -2,8 +2,8 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { Seo } from '../components/Seo';
 import { tx } from '../lib/text';
 import { Hero } from '../sections/Hero';
-import { Stats } from '../sections/Stats';
 import { ConceptLab } from '../sections/ConceptLab';
+import { Practice } from '../sections/Practice';
 import { About } from '../sections/About';
 import { WhyChooseUs } from '../sections/WhyChooseUs';
 import { Courses } from '../sections/Courses';
@@ -36,8 +36,8 @@ export function HomePage() {
         })}
       />
       <Hero />
-      <Stats />
       <ConceptLab />
+      <Practice />
       <About />
       <WhyChooseUs />
       <Courses />

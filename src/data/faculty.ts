@@ -15,6 +15,10 @@ export interface Faculty {
   specialization: Copy;
   image: string;
   subject: Copy;
+  /** Course subject names (see courses.ts) this person teaches. Used to list the matching courses. */
+  teaches?: string[];
+  /** Add only when the qualification is confirmed by the teacher. It is not shown when missing. */
+  qualification?: Copy;
 }
 
 export const facultyData: Faculty[] = [
@@ -29,6 +33,7 @@ export const facultyData: Faculty[] = [
     },
     image: kishoreImg,
     subject: { en: "Physics", od: "ପଦାର୍ଥ ବିଜ୍ଞାନ" },
+    teaches: ["Physics"],
   },
   {
     id: "f2",
@@ -41,6 +46,7 @@ export const facultyData: Faculty[] = [
     },
     image: gitanjaliImg,
     subject: { en: "Chemistry", od: "ରସାୟନ ବିଜ୍ଞାନ" },
+    teaches: ["Chemistry"],
   },
   {
     id: "f3",
@@ -53,6 +59,7 @@ export const facultyData: Faculty[] = [
     },
     image: rnSirImg,
     subject: { en: "Biology", od: "ଜୀବବିଜ୍ଞାନ" },
+    teaches: ["Biology"],
   },
   {
     id: "f4",
@@ -65,6 +72,7 @@ export const facultyData: Faculty[] = [
     },
     image: biologySir2Img,
     subject: { en: "Biology", od: "ଜୀବବିଜ୍ଞାନ" },
+    teaches: ["Biology"],
   },
   {
     id: "f5",
@@ -77,6 +85,7 @@ export const facultyData: Faculty[] = [
     },
     image: prabhuImg,
     subject: { en: "Information Technology", od: "ସୂଚନା ପ୍ରଯୁକ୍ତି" },
+    teaches: ["IT"],
   },
   {
     id: "f6",

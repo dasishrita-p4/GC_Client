@@ -22,3 +22,14 @@ export function homeHash(hash: string) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return `${base}/#${hash}`;
 }
+
+export type EnquiryIntent = "admission" | "demo";
+
+/** Router target for the enquiry form on the home page, optionally prefilled. */
+export function enquiryTo(options: { course?: string; intent?: EnquiryIntent } = {}) {
+  const params = new URLSearchParams();
+  if (options.course) params.set("course", options.course);
+  if (options.intent === "demo") params.set("intent", "demo");
+  const search = params.toString();
+  return { pathname: "/", search: search ? `?${search}` : "", hash: "#enroll" };
+}

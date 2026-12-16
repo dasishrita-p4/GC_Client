@@ -1,9 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarClock, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Seo } from '../components/Seo';
-import { courses, getCourse } from '../data/courses';
-import { homeHash, phoneDisplay, PHONE_TEL, whatsappLink } from '../lib/contact';
+import { courses, getCourse, subjectLabel } from '../data/courses';
+import { enquiryTo, homeHash, phoneDisplay, PHONE_TEL, whatsappLink } from '../lib/contact';
 import { tx } from '../lib/text';
 import { NotFound } from './NotFound';
 
@@ -44,10 +44,39 @@ export function CoursePage() {
             <ul className="mt-3 flex flex-wrap gap-2">
               {course.subjects.map((subject) => (
                 <li key={subject} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-navy-800">
-                  {subject}
+                  {tx(language, subjectLabel(subject))}
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8 grid sm:grid-cols-2 gap-4">
+              <section className="card p-5">
+                <h2 className="text-lg font-bold text-navy-900">{tx(language, { en: 'Highlights', od: 'ମୁଖ୍ୟ ବିଶେଷତା' })}</h2>
+                <ul className="mt-3 space-y-2 text-sm text-navy-700">
+                  {course.highlights.map((item) => (
+                    <li key={item.en} className="flex gap-2">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-gold-700" aria-hidden="true" />
+                      <span>{tx(language, item)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section className="card p-5">
+                <h2 className="text-lg font-bold text-navy-900">{tx(language, { en: 'Learning outcomes', od: 'ଶିକ୍ଷଣ ଫଳାଫଳ' })}</h2>
+                <ul className="mt-3 list-disc pl-5 space-y-2 text-sm text-navy-700">
+                  {course.outcomes.map((item) => (
+                    <li key={item.en}>{tx(language, item)}</li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+            <p className="mt-4 flex gap-2 text-sm text-navy-600">
+              <CalendarClock className="w-4 h-4 mt-0.5 shrink-0 text-navy-500" aria-hidden="true" />
+              <span>
+                <span className="font-semibold text-navy-800">{tx(language, { en: 'Batch: ', od: 'ବ୍ୟାଚ୍: ' })}</span>
+                {tx(language, course.batch)}
+              </span>
+            </p>
           </div>
 
           <aside className="lg:col-span-5">
@@ -70,12 +99,18 @@ export function CoursePage() {
                 >
                   {tx(language, { en: 'Enquire on WhatsApp', od: 'WhatsApp ରେ ପଚାରନ୍ତୁ' })}
                 </a>
-                <a
-                  href={homeHash('enroll')}
+                <Link
+                  to={enquiryTo({ course: course.id })}
                   className="inline-flex items-center justify-center h-12 px-6 rounded-full border border-slate-300 bg-white font-semibold text-navy-900"
                 >
                   {tx(language, { en: 'Admission form', od: 'ନାମ ଲେଖା ଫର୍ମ' })}
-                </a>
+                </Link>
+                <Link
+                  to={enquiryTo({ course: course.id, intent: 'demo' })}
+                  className="inline-flex items-center justify-center h-12 px-6 rounded-full border border-slate-300 bg-white font-semibold text-navy-900"
+                >
+                  {tx(language, { en: 'Book a free demo class', od: 'ମାଗଣା ଡେମୋ କ୍ଲାସ୍ ବୁକ୍ କରନ୍ତୁ' })}
+                </Link>
                 <a href={`tel:${PHONE_TEL}`} className="text-center text-sm font-semibold text-navy-700 hover:text-navy-950">
                   {tx(language, { en: 'Or call', od: 'କିମ୍ବା ଫୋନ୍ କରନ୍ତୁ' })} {phoneDisplay(language)}
                 </a>

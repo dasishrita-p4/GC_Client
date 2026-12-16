@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight, Calculator, Check, Lightbulb, LineChart, Shapes, Sigma, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { tx, type Copy } from '../lib/text';
+import { cn } from '../lib/utils';
 
 type Question = {
   subject: Copy;
@@ -97,7 +98,7 @@ const questions: Question[] = [
   },
 ];
 
-export const ConceptLab = () => {
+function ClassQuestions() {
   const { language } = useLanguage();
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -121,8 +122,6 @@ export const ConceptLab = () => {
   }, [picked, step]);
 
   return (
-    <section id="concept-lab" className="section">
-      <div className="shell">
         <div className="grid lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
           <div className="lg:col-span-5 rounded-3xl bg-navy-900 text-white p-6 sm:p-8 flex flex-col">
             <p className="text-xs font-semibold tracking-wide text-gold-400 uppercase">
@@ -202,6 +201,109 @@ export const ConceptLab = () => {
               </div>
             )}
           </div>
+        </div>
+  );
+}
+
+type LabTab = 'questions' | 'graph' | 'geometry' | 'calculator' | 'numbers';
+
+const GraphVisualizer = lazy(() => import('../components/lab/GraphVisualizer'));
+const GeometryPlayground = lazy(() => import('../components/lab/GeometryPlayground'));
+const MathCalculator = lazy(() => import('../components/lab/MathCalculator'));
+const NumberExplorer = lazy(() => import('../components/lab/NumberExplorer'));
+
+const tabs: { id: LabTab; label: Copy; icon: typeof Sigma }[] = [
+  { id: 'questions', label: { en: 'Class questions', od: 'କ୍ଲାସ୍ ପ୍ରଶ୍ନ' }, icon: Lightbulb },
+  { id: 'graph', label: { en: 'Graph visualizer', od: 'ଲେଖ ଦର୍ଶକ' }, icon: LineChart },
+  { id: 'geometry', label: { en: 'Geometry playground', od: 'ଜ୍ୟାମିତି ଖେଳଘର' }, icon: Shapes },
+  { id: 'calculator', label: { en: 'Calculator', od: 'କାଲକୁଲେଟର' }, icon: Calculator },
+  { id: 'numbers', label: { en: 'Number explorer', od: 'ସଂଖ୍ୟା ଅନୁସନ୍ଧାନ' }, icon: Sigma },
+];
+
+export const ConceptLab = () => {
+  const { language } = useLanguage();
+  const [active, setActive] = useState<LabTab>('questions');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const index = tabs.findIndex((tab) => tab.id === active);
+    let next = index;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    setActive(tabs[next].id);
+    tabRefs.current[next]?.focus();
+  };
+
+  return (
+    <section id="concept-lab" className="section">
+      <div className="shell">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-wide text-gold-700 uppercase">
+            {tx(language, { en: 'Concept Lab', od: 'କନ୍‌ସେପ୍ଟ ଲ୍ୟାବ୍' })}
+          </p>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            {tx(language, { en: 'See the mathematics move', od: 'ଗଣିତକୁ ଚଳନ୍ତା ଦେଖନ୍ତୁ' })}
+          </h2>
+          <p className="mt-3 text-base sm:text-lg text-navy-600 leading-relaxed">
+            {tx(language, {
+              en: 'Drag a slider and watch the graph change, resize a triangle and see the area update, or check a number. Everything runs in your browser.',
+              od: 'ସ୍ଲାଇଡର୍ ଟାଣି ଲେଖ ବଦଳିବା ଦେଖନ୍ତୁ, ତ୍ରିଭୁଜ ବଦଳାଇ କ୍ଷେତ୍ରଫଳ ଦେଖନ୍ତୁ, କିମ୍ବା ଏକ ସଂଖ୍ୟା ଯାଞ୍ଚ କରନ୍ତୁ। ସବୁ ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ଚାଲେ।',
+            })}
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label={tx(language, { en: 'Concept Lab tools', od: 'କନ୍‌ସେପ୍ଟ ଲ୍ୟାବ୍ ଉପକରଣ' })}
+          onKeyDown={onKeyDown}
+          className="mt-6 flex gap-2 overflow-x-auto pb-2 -mx-1 px-1"
+        >
+          {tabs.map((tab, index) => {
+            const Icon = tab.icon;
+            const selected = tab.id === active;
+            return (
+              <button
+                key={tab.id}
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
+                id={`lab-tab-${tab.id}`}
+                role="tab"
+                type="button"
+                aria-selected={selected}
+                aria-controls={`lab-panel-${tab.id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(tab.id)}
+                className={cn(
+                  'shrink-0 inline-flex items-center gap-2 h-11 px-4 rounded-full border text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500',
+                  selected ? 'bg-navy-900 border-navy-900 text-white' : 'bg-white border-slate-300 text-navy-800 hover:border-navy-400',
+                )}
+              >
+                <Icon className="w-4 h-4" />
+                {tx(language, tab.label)}
+              </button>
+            );
+          })}
+        </div>
+
+        <div id={`lab-panel-${active}`} role="tabpanel" aria-labelledby={`lab-tab-${active}`} className="mt-5">
+          <Suspense
+            fallback={
+              <div className="card h-80 flex items-center justify-center text-navy-600">
+                {tx(language, { en: 'Loading the tool…', od: 'ଉପକରଣ ଲୋଡ୍ ହେଉଛି…' })}
+              </div>
+            }
+          >
+            {active === 'questions' && <ClassQuestions />}
+            {active === 'graph' && <GraphVisualizer />}
+            {active === 'geometry' && <GeometryPlayground />}
+            {active === 'calculator' && <MathCalculator />}
+            {active === 'numbers' && <NumberExplorer />}
+          </Suspense>
         </div>
       </div>
     </section>

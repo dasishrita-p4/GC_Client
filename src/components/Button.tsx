@@ -1,6 +1,6 @@
 import React from 'react';
 import { cn } from '../lib/utils';
-import { type HTMLMotionProps, motion } from 'framer-motion';
+import { type HTMLMotionProps, motion, useReducedMotion } from 'framer-motion';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
@@ -13,6 +13,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps & HTMLMotionProps<'button'> & HTMLMotionProps<'a'>>(
   ({ className, variant = 'primary', size = 'md', asChild, href, children, ...props }, ref) => {
+    const reduce = useReducedMotion();
+    const tap = reduce ? undefined : { scale: 0.98 };
     const baseClasses = cn(
       'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 cursor-pointer text-center',
       {
@@ -44,7 +46,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
         <motion.a
           ref={ref as React.Ref<HTMLAnchorElement>}
           href={href}
-          whileTap={{ scale: 0.98 }}
+          whileTap={tap}
           className={baseClasses}
           {...(props as HTMLMotionProps<'a'>)}
         >
@@ -56,7 +58,7 @@ export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, Bu
     return (
       <motion.button
         ref={ref as React.Ref<HTMLButtonElement>}
-        whileTap={{ scale: 0.98 }}
+        whileTap={tap}
         className={baseClasses}
         {...(props as HTMLMotionProps<'button'>)}
       >

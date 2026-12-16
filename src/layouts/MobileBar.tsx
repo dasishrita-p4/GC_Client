@@ -11,7 +11,7 @@ export const MobileBar = () => {
   });
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-3 py-2.5 flex gap-2 shadow-[0_-8px_24px_rgba(18,38,60,0.08)]">
+    <div className="md:hidden print:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-3 py-2.5 flex gap-2 shadow-[0_-8px_24px_rgba(18,38,60,0.08)]">
       <a
         href={`tel:${PHONE_TEL}`}
         className="flex-1 inline-flex items-center justify-center gap-2 h-11 rounded-full bg-navy-900 text-white text-sm font-semibold"
